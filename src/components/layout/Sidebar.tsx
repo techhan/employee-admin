@@ -1,5 +1,9 @@
 import { useState } from 'react';
 
+type SidebarProps = {
+  isOpen: boolean;
+};
+
 type MenuItem = {
   id: string;
   label: string;
@@ -14,7 +18,7 @@ const menuList: MenuItem[] = [
 export default function Sidebar() {
   const [selectedId, setSelectedId] = useState('employee');
   return (
-    <nav className="w-60 border-r bg-white p-4">
+    <nav className="w-60 border-r border-gray-200 bg-white p-4">
       <div className="flex flex-col gap-1">
         {menuList.map((menu) => (
           <button
