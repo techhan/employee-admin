@@ -15,10 +15,12 @@ const menuList: MenuItem[] = [
   { id: 'attendance', label: '근태 관리' },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen }: SidebarProps) {
   const [selectedId, setSelectedId] = useState('employee');
   return (
-    <nav className="w-60 border-r border-gray-200 bg-white p-4">
+    <nav
+      className={`w-60 border-r border-gray-200 bg-white p-4 ${isOpen ? '' : 'hidden'}`}
+    >
       <div className="flex flex-col gap-1">
         {menuList.map((menu) => (
           <button
