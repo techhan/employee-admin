@@ -1,10 +1,8 @@
 import { http, HttpResponse } from 'msw';
+import { employees } from './data';
 
 export const handlers = [
   http.get('/api/employees', () => {
-    return HttpResponse.json([
-      { id: 1001, name: '홍길동' },
-      { id: 1002, name: '김철수' },
-    ]);
+    return HttpResponse.json({ items: employees, total: employees.length });
   }),
 ];
