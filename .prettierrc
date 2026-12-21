@@ -1,0 +1,4 @@
+{
+  "singleQuote": true,
+  "plugin": ["prettier-plugin-tailwindcss"]
+}
