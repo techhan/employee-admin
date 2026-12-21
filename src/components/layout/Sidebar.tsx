@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 type MenuItem = {
   id: string;
   label: string;
@@ -10,13 +12,15 @@ const menuList: MenuItem[] = [
 ];
 
 export default function Sidebar() {
+  const [selectedId, setSelectedId] = useState('employee');
   return (
     <nav className="w-60 border-r bg-white p-4">
       <div className="flex flex-col gap-1">
         {menuList.map((menu) => (
           <button
             key={menu.id}
-            className="rounded px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
+            className={`rounded px-3 py-2 text-left text-sm ${selectedId === menu.id ? 'bg-blue-50 font-bold text-blue-700' : 'text-gray-700 hover:bg-gray-100'} `}
+            onClick={() => setSelectedId(menu.id)}
           >
             {menu.label}
           </button>
