@@ -5,19 +5,44 @@ import type { Employee } from '../types/employee';
 export default function EmployeeListPage() {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [total, setTotal] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchEmployees = async () => {
-      const data = await getEmployees();
+      setIsLoading(true);
+      setError(null);
 
-      setEmployees(data.items);
-      setTotal(data.total);
+      try {
+        const data = await getEmployees();
+        setEmployees(data.items);
+        setTotal(data.total);
+      } catch (error) {
+        setError('사원 목록을 불러오지 못했습니다.');
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchEmployees();
   }, []);
-  return (
-    <div>
-      <h1 className="mb-4 text-xl font-bold">사원 목록</h1>
+
+  let content;
+  if (isLoading) {
+    content = (
+      <div className="space-y-3 rounded-1g border border-gray-200 bg-white p-4">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <div key={i} className="h-6 animate-pulse rounded bg-gray-200" />
+        ))}
+      </div>
+    );
+  } else if (error) {
+    content = <p className="py-10 text-center text-red-600">{error}</p>;
+  } else if (employees.length == 0) {
+    content = (
+      <p className="py-10 text-center text-gray-500">조회 결과가 없습니다.</p>
+    );
+  } else {
+    content = (
       <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="bg-gray-50 text-gray-600">
@@ -57,6 +82,14 @@ export default function EmployeeListPage() {
           </tbody>
         </table>
       </div>
+    );
+  }
+
+  return (
+    <div>
+      <h1 className="mb-4 text-xl font-bold">사원 목록</h1>
+
+      {content}
     </div>
   );
 }
