@@ -1,3 +1,5 @@
+import type { ListResponse } from './common';
+
 export type Employee = {
   id: number;
   name: string;
@@ -8,10 +10,7 @@ export type Employee = {
   status: '재직' | '휴직' | '퇴직';
 };
 
-export type EmployeeListResponse = {
-  items: Employee[];
-  total: number;
-};
+export type EmployeeListResponse = ListResponse<Employee>;
 
 export type EmployeeSearchParams = {
   name?: string;

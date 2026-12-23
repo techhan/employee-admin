@@ -1,3 +1,5 @@
+import type { ListResponse } from './common';
+
 export type Department = {
   id: number;
   name: string;
@@ -6,7 +8,4 @@ export type Department = {
   memberCount: number;
 };
 
-export type DepartmentListResponse = {
-  items: Department[];
-  total: number;
-};
+export type DepartmentListResponse = ListResponse<Department>;
