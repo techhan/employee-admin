@@ -12,3 +12,9 @@ export type EmployeeListResponse = {
   items: Employee[];
   total: number;
 };
+
+export type EmployeeSearchParams = {
+  name?: string;
+  department?: string;
+  status?: string;
+};
