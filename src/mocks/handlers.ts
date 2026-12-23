@@ -1,7 +1,11 @@
 import { http, HttpResponse, delay } from 'msw';
-import { employees } from './data';
+import { employees } from './data/employees';
+import { departments } from './data/departments';
 
 export const handlers = [
+  /**
+   * 사원 목록 조회
+   */
   http.get('/api/employees', async ({ request }) => {
     await delay(500);
 
