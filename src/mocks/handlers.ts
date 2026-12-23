@@ -17,6 +17,6 @@ export const handlers = [
         (status === '' || e.status === status),
     );
 
-    return HttpResponse.json({ items: filtered, total: employees.length });
+    return HttpResponse.json({ items: filtered, total: filtered.length });
   }),
 ];
