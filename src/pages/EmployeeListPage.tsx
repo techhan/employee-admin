@@ -3,6 +3,11 @@ import { getEmployees } from '../api/employeeApi';
 import type { Employee, EmployeeSearchParams } from '../types/employee';
 
 const initialFilters = { name: '', department: '', status: '' };
+const statusClass: Record<Employee['status'], string> = {
+  재직: 'bg-green-100 text-green-800',
+  휴직: 'bg-amber-100 text-amber-800',
+  퇴직: 'bg-gray-100 text-gray-700',
+};
 
 export default function EmployeeListPage() {
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -109,7 +114,11 @@ export default function EmployeeListPage() {
                     {employee.hireDate}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
-                    {employee.status}
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs ${statusClass[employee.status]}`}
+                    >
+                      {employee.status}
+                    </span>
                   </td>
                 </tr>
               ))}
