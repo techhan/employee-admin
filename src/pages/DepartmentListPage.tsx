@@ -1,7 +1,14 @@
 import { useState, useEffect } from 'react';
 import { getDepartments } from '../api/departmentApi';
 import type { Department } from '../types/department';
-import { TotalCount, ListStatus } from '../components/common';
+import { TotalCount, ListStatus, DataTable } from '../components/common';
+import type { Column } from '../components/common';
+
+const departmentColumns: Column<Department>[] = [
+  { key: 'name', header: '부서명' },
+  { key: 'managerName', header: '부서장' },
+  { key: 'memberCount', header: '인원수' },
+];
 
 export default function DepartmentListPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -31,48 +38,17 @@ export default function DepartmentListPage() {
   return (
     <>
       <h1 className="mb-4 text-xl font-bold">부서 목록</h1>
-
       <ListStatus
         isLoading={isLoading}
         error={error}
         isEmpty={departments.length === 0}
       >
         <TotalCount total={total} />
-        <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-600">
-              <tr>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  부서명
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  부서장
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium text-right">
-                  인원수
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {departments.map((department) => (
-                <tr
-                  key={department.id}
-                  className="border-t border-gray-100 hover:bg-gray-50"
-                >
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {department.name}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {department.managerName}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right">
-                    {department.memberCount}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={departmentColumns}
+          rows={departments}
+          rowKey="id"
+        ></DataTable>
       </ListStatus>
     </>
   );
