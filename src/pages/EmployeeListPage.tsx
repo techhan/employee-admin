@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getEmployees } from '../api/employeeApi';
 import type { Employee, EmployeeSearchParams } from '../types/employee';
+import { TotalCount, ListStatus } from '../components/common';
 
 const initialFilters = { name: '', department: '', status: '' };
 const statusClass: Record<Employee['status'], string> = {
@@ -50,84 +51,6 @@ export default function EmployeeListPage() {
   useEffect(() => {
     fetchEmployees();
   }, []);
-
-  let content;
-  if (isLoading) {
-    content = (
-      <div className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="h-6 animate-pulse rounded bg-gray-200" />
-        ))}
-      </div>
-    );
-  } else if (error) {
-    content = <p className="py-10 text-center text-red-600">{error}</p>;
-  } else if (employees.length === 0) {
-    content = (
-      <p className="py-10 text-center text-gray-500">조회 결과가 없습니다.</p>
-    );
-  } else {
-    content = (
-      <>
-        <p className="mb-2 text-sm text-gray-600">총 {total}건</p>
-        <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-600">
-              <tr>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  사번
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  이름
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  부서
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  직급
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  입사일
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  상태
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {employees.map((employee) => (
-                <tr
-                  key={employee.id}
-                  className="border-t border-gray-100 hover:bg-gray-50"
-                >
-                  <td className="whitespace-nowrap px-4 py-3">{employee.id}</td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.name}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.department}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.position}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.hireDate}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs ${statusClass[employee.status]}`}
-                    >
-                      {employee.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </>
-    );
-  }
 
   return (
     <div>
@@ -190,7 +113,70 @@ export default function EmployeeListPage() {
           </button>
         </div>
       </form>
-      {content}
+
+      <ListStatus
+        isLoading={isLoading}
+        error={error}
+        isEmpty={employees.length === 0}
+      >
+        <TotalCount total={total} />
+
+        <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-gray-50 text-gray-600">
+              <tr>
+                <th className="whitespace-nowrap px-4 py-3 font-medium">
+                  사번
+                </th>
+                <th className="whitespace-nowrap px-4 py-3 font-medium">
+                  이름
+                </th>
+                <th className="whitespace-nowrap px-4 py-3 font-medium">
+                  부서
+                </th>
+                <th className="whitespace-nowrap px-4 py-3 font-medium">
+                  직급
+                </th>
+                <th className="whitespace-nowrap px-4 py-3 font-medium">
+                  입사일
+                </th>
+                <th className="whitespace-nowrap px-4 py-3 font-medium">
+                  상태
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {employees.map((employee) => (
+                <tr
+                  key={employee.id}
+                  className="border-t border-gray-100 hover:bg-gray-50"
+                >
+                  <td className="whitespace-nowrap px-4 py-3">{employee.id}</td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    {employee.name}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    {employee.department}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    {employee.position}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    {employee.hireDate}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs ${statusClass[employee.status]}`}
+                    >
+                      {employee.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ListStatus>
     </div>
   );
 }

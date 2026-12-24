@@ -30,5 +30,6 @@ export const handlers = [
   http.get('/api/departments', async () => {
     await delay(500);
     return HttpResponse.json({ items: departments, total: departments.length });
+    //return HttpResponse.json({ message: '서버 오류' }, { status: 500 });
   }),
 ];

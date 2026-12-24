@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getDepartments } from '../api/departmentApi';
 import type { Department } from '../types/department';
+import { TotalCount, ListStatus } from '../components/common';
 
 export default function DepartmentListPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -27,26 +28,16 @@ export default function DepartmentListPage() {
     fetchDepartments();
   }, []);
 
-  let content;
+  return (
+    <>
+      <h1 className="mb-4 text-xl font-bold">부서 목록</h1>
 
-  if (isLoading) {
-    content = (
-      <div className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="h-6 animate-pulse rounded bg-gray-200" />
-        ))}
-      </div>
-    );
-  } else if (error) {
-    content = <p className="py-10 text-center text-red-600">{error}</p>;
-  } else if (departments.length === 0) {
-    content = (
-      <p className="py-10 text-center text-gray-500">조회 결과가 없습니다.</p>
-    );
-  } else {
-    content = (
-      <>
-        <p className="mb-2 text-sm text-gray-600">총 {total}건</p>
+      <ListStatus
+        isLoading={isLoading}
+        error={error}
+        isEmpty={departments.length === 0}
+      >
+        <TotalCount total={total} />
         <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-50 text-gray-600">
@@ -82,14 +73,7 @@ export default function DepartmentListPage() {
             </tbody>
           </table>
         </div>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <h1 className="mb-4 text-xl font-bold">부서 목록</h1>
-      {content}
+      </ListStatus>
     </>
   );
 }
