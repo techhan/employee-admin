@@ -23,4 +23,12 @@ export const handlers = [
 
     return HttpResponse.json({ items: filtered, total: filtered.length });
   }),
+
+  /**
+   * 부서 목록 조회
+   */
+  http.get('/api/departments', async () => {
+    await delay(500);
+    return HttpResponse.json({ items: departments, total: departments.length });
+  }),
 ];
