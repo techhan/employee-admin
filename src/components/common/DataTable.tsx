@@ -1,12 +1,21 @@
+export type Align = 'left' | 'center' | 'right';
+
 export type Column<T> = {
   key: keyof T;
   header: string;
+  align?: Align;
 };
 
 type DataTableProps<T> = {
   columns: Column<T>[];
   rows: T[];
   rowKey: keyof T;
+};
+
+const alignClass: Record<Align, string> = {
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
 };
 
 export default function DataTable<T>({
@@ -22,7 +31,7 @@ export default function DataTable<T>({
             {columns.map((column) => (
               <th
                 key={String(column.key)}
-                className="whitespace-nowrap px-4 py-3 font-medium"
+                className={`whitespace-nowrap px-4 py-3 font-medium ${alignClass[column.align ?? 'left']}`}
               >
                 {column.header}
               </th>
@@ -38,7 +47,7 @@ export default function DataTable<T>({
               {columns.map((column) => (
                 <td
                   key={String(column.key)}
-                  className="whitespace-nowrap px-4 py-3"
+                  className={`whitespace-nowrap px-4 py-3 ${alignClass[column.align ?? 'left']}`}
                 >
                   {String(row[column.key])}
                 </td>

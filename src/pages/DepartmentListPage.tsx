@@ -7,7 +7,7 @@ import type { Column } from '../components/common';
 const departmentColumns: Column<Department>[] = [
   { key: 'name', header: '부서명' },
   { key: 'managerName', header: '부서장' },
-  { key: 'memberCount', header: '인원수' },
+  { key: 'memberCount', header: '인원수', align: 'right' },
 ];
 
 export default function DepartmentListPage() {
