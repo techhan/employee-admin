@@ -5,7 +5,7 @@ import DepartmentListPage from './pages/DepartmentListPage';
 function App() {
   return (
     <AppLayout>
-      <DepartmentListPage />
+      <EmployeeListPage />
     </AppLayout>
   );
 }

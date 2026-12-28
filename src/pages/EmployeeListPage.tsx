@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { getEmployees } from '../api/employeeApi';
 import type { Employee, EmployeeSearchParams } from '../types/employee';
-import { TotalCount, ListStatus } from '../components/common';
+import { TotalCount, ListStatus, DataTable } from '../components/common';
+import type { Column } from '../components/common';
 
 const initialFilters = { name: '', department: '', status: '' };
 const statusClass: Record<Employee['status'], string> = {
@@ -9,6 +10,25 @@ const statusClass: Record<Employee['status'], string> = {
   휴직: 'bg-amber-100 text-amber-800',
   퇴직: 'bg-gray-100 text-gray-700',
 };
+
+const employeeColumns: Column<Employee>[] = [
+  { key: 'id', header: '사번' },
+  { key: 'name', header: '이름' },
+  { key: 'department', header: '부서' },
+  { key: 'position', header: '직급' },
+  { key: 'hireDate', header: '입사일' },
+  {
+    key: 'status',
+    header: '상태',
+    render: (row) => (
+      <span
+        className={`rounded-full px-2  py-0.5 text-xs ${statusClass[row.status]}`}
+      >
+        {row.status}
+      </span>
+    ),
+  },
+];
 
 export default function EmployeeListPage() {
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -120,62 +140,11 @@ export default function EmployeeListPage() {
         isEmpty={employees.length === 0}
       >
         <TotalCount total={total} />
-
-        <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-600">
-              <tr>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  사번
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  이름
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  부서
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  직급
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  입사일
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 font-medium">
-                  상태
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {employees.map((employee) => (
-                <tr
-                  key={employee.id}
-                  className="border-t border-gray-100 hover:bg-gray-50"
-                >
-                  <td className="whitespace-nowrap px-4 py-3">{employee.id}</td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.name}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.department}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.position}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    {employee.hireDate}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs ${statusClass[employee.status]}`}
-                    >
-                      {employee.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={employeeColumns}
+          rows={employees}
+          rowKey="id"
+        ></DataTable>
       </ListStatus>
     </div>
   );

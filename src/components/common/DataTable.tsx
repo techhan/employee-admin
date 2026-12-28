@@ -4,6 +4,7 @@ export type Column<T> = {
   key: keyof T;
   header: string;
   align?: Align;
+  render?: (row: T) => React.ReactNode;
 };
 
 type DataTableProps<T> = {
@@ -49,7 +50,7 @@ export default function DataTable<T>({
                   key={String(column.key)}
                   className={`whitespace-nowrap px-4 py-3 ${alignClass[column.align ?? 'left']}`}
                 >
-                  {String(row[column.key])}
+                  {column.render ? column.render(row) : String(row[column.key])}
                 </td>
               ))}
             </tr>
